@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TvBoX-21.3 — Votre médiathèque et vos chaînes francophones</title>
+  <style>
+    :root {
+      --bg-dark: #0b0d12;
+      --bg-card: #141821;
+      --accent-amber: #f59e0b;
+      --accent-amber-hover: #d97706;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: #232936;
+      --success-green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.15rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 13, 18, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .brand span {
+      color: var(--accent-amber);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      background-color: var(--accent-amber);
+      color: #0b0d12 !important;
+      font-weight: 700;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-amber-hover);
+    }
+
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4.5rem 5% 3.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 740px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-amber);
+      color: #0b0d12;
+      font-weight: 700;
+      padding: 0.95rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-amber-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+      padding: 0.95rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-amber);
+    }
+
+    .btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.75rem 5%;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.85rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* PRICING & PAYMENT */
+    .pricing-container {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #10141c 100%);
+      border: 2px solid var(--accent-amber);
+      border-radius: 16px;
+      padding: 2.75rem 2.25rem;
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-amber);
+      color: #0b0d12;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .pricing-header {
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .pricing-header h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price-tag {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--accent-amber);
+      line-height: 1;
+      margin: 0.75rem 0;
+    }
+
+    .price-tag span {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .feature-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .feature-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.98rem;
+    }
+
+    .check-icon {
+      color: var(--success-green);
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      text-align: center;
+    }
+
+    .payment-options .btn-primary {
+      width: 100%;
+      max-width: 440px;
+      font-size: 1.1rem;
+      padding: 1.05rem;
+    }
+
+    .payment-options .btn-secondary {
+      width: 100%;
+      max-width: 440px;
+      font-size: 0.98rem;
+      padding: 0.85rem;
+    }
+
+    .pricing-note {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* CHANNELS */
+    .channels-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .channel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .channel-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .channel-box h3 span {
+      font-size: 0.8rem;
+      color: var(--accent-amber);
+      font-weight: 500;
+    }
+
+    .channel-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .channel-list li {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .channel-list li::before {
+      content: "•";
+      color: var(--accent-amber);
+      font-weight: bold;
+    }
+
+    .note-box {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-amber);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* SOURCE INSTALLATEUR / GESTIONNAIRE DE FICHIERS */
+    .source-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .source-box code {
+      background: #0b0d12;
+      color: var(--accent-amber);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      font-family: monospace;
+      font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.35rem 1.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-main);
+    }
+
+    .faq-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem 5%;
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      max-width: 780px;
+      margin: 0.5rem auto;
+    }
+
+    @media (max-width: 680px) {
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+      .channel-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">TVBox-<span>MediaCenter</span></div>
+    <nav>
+      <a href="#mediatheque">Médiathèque Auto</a>
+      <a href="#chaines">Chaînes Incluses</a>
+      <a href="#acces-direct">Source Directe</a>
+      <a class="nav-cta" href="#commande">Commander</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Catalogue Automatique + TvBoX-21.3 inclus</span>
+    <h1>TvBoX-21.3 — 9,99 $</h1>
+    <p>Transformez vos films et séries personnels en un véritable catalogue cinéma. Branchez votre disque dur ou clé USB et laissez TvBoX-21.3 générer automatiquement les affiches HD, les résumés en français et la distribution de vos vidéos — avec tout l'environnement salon TVBox-MediaCenter prêt à l'emploi.</p>
+    <div class="cta-group">
+      <a class="btn-primary" href="#commande">Obtenir TvBoX-21.3 — 9,99 $</a>
+      <a class="btn-secondary" href="#mediatheque">Découvrir le fonctionnement</a>
+    </div>
+  </section>
+
+  <section id="mediatheque">
+    <h2 class="section-title">Vos fichiers personnels, classés sans aucun effort</h2>
+    <p class="section-subtitle">Fini les listes de fichiers bruts difficiles à parcourir sur votre téléviseur. Notre moteur de classement intelligent organise votre collection en quelques secondes.</p>
+    <div class="grid-3">      <article class="card">
+        <span class="step-number">Étape 1</span>
+        <h3>Fiches &amp; Jaquettes Automatiques</h3>
+        <p>Le système reconnaît vos fichiers vidéo (MP4, MKV, AVI) et télécharge automatiquement les affiches officielles, les synopsis en français, les notes et les acteurs.</p>
+      </article>
+      <article class="card">
+        <span class="step-number">Étape 2</span>
+        <h3>Interface Salon Épurée</h3>
+        <p>Naviguez dans votre médiathèque avec une télécommande aussi facilement que sur une plateforme de streaming moderne, sans menus complexes ni lenteurs.</p>
+      </article>
+      <article class="card">
+        <span class="step-number">Étape 3</span>
+        <h3>TvBoX-21.3 inclus</h3>
+        <p>En plus du classement de vos vidéos personnelles, vous recevez l'environnement complet déjà paramétré avec vos favoris télévisuels québécois et français.</p>
+      </article></div>
+  </section>
+
+  <section id="commande">
+    <div class="pricing-container">
+      <span class="pricing-badge">Offre tout-en-un</span>
+      <div class="pricing-header">
+        <h3>TvBoX-21.3 + Médiathèque Auto</h3>
+        <div class="price-tag">9,99 $ CAD <span>/ paiement unique</span></div>
+      </div>
+      <ul class="feature-checklist"><li><span class="check-icon">✓</span> Classement automatique : Jaquettes, résumés et fiches en français pour vos films et séries locaux.</li>
+      <li><span class="check-icon">✓</span> Configuration complète incluse : Environnement salon préconfiguré et fluide sur base Kodi Media Center.</li>
+      <li><span class="check-icon">✓</span> Favoris Québec &amp; France : Raccourcis directs vers les chaînes publiques et plateformes de rattrapage.</li>
+      <li><span class="check-icon">✓</span> Web &amp; Vidéo : Intégration directe de YouTube et Dailymotion sur grand écran.</li>
+      <li><span class="check-icon">✓</span> Multi-appareils : compatible PC Windows, Linux, boîtiers Android TV et Amazon Fire TV Stick — toutes plateformes supportant Kodi.</li>
+      <li><span class="check-icon">✓</span> Guide d'installation express : Instructions simples étape par étape incluses.</li></ul>
+      <div class="payment-options">
+        <span class="btn-primary btn-disabled" aria-disabled="true">Payer 9,99 $ avec PayPal</span>
+        <span class="btn-secondary btn-disabled" aria-disabled="true">Payer 9,99 $ avec Square</span>
+        <span class="btn-secondary btn-disabled" aria-disabled="true">Commander par Email / Virement Interac (9,99 $)</span>
+        <p class="pricing-note">Réception de votre accès et du guide d'installation directement sur votre adresse email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chaines">
+    <h2 class="section-title">En bonus dans TvBoX-21.3 : vos favoris québécois et français</h2>
+    <p class="section-subtitle">En complément de votre médiathèque personnelle, l'environnement TVBox-MediaCenter intègre les extensions officielles de télévision en direct et de rattrapage.</p>
+    <div class="channels-wrapper">      <div class="channel-box">
+        <h3>Québec &amp; Canada <span>Direct &amp; Rattrapage</span></h3>
+        <ul class="channel-list">
+        <li>ICI Télé (Radio-Canada)</li>
+        <li>Radio-Canada INFO</li>
+        <li>ICI RDI</li>
+        <li>ICI TOU.TV</li>
+        <li>TVA en direct &amp; TVA+</li>
+        <li>LCN</li>
+        <li>Noovo (V Télé)</li>
+        <li>Noovo Cinéma &amp; Crime</li>
+        <li>Télé-Québec</li>
+        <li>TV5 Unis</li>
+        <li>Télé-Mag &amp; Yoopa</li>
+        <li>Crave (avec abonnement)</li>
+        </ul>
+      </div>
+      <div class="channel-box">
+        <h3>France &amp; Europe <span>Direct &amp; Rattrapage</span></h3>
+        <ul class="channel-list">
+        <li>TF1 &amp; TF1 Séries Films</li>
+        <li>France 2, France 3, France 4, France 5</li>
+        <li>France Info &amp; La 1ère</li>
+        <li>M6, W9, 6ter</li>
+        <li>TMC &amp; TFX</li>
+        <li>BFM TV &amp; LCI</li>
+        <li>CNews &amp; CStar</li>
+        <li>RMC Découverte &amp; RMC Story</li>
+        <li>Gulli &amp; L'Équipe</li>
+        <li>RTBF Auvio &amp; RTS</li>
+        </ul>
+      </div></div>
+    <div class="note-box">Accès simple et transparent : Les chaînes publiques et d'information sont accessibles gratuitement en direct ou en rattrapage via les extensions officielles. Certaines plateformes privées (comme TVA+, M6 ou Crave) utilisent votre compte gratuit ou votre abonnement officiel existant.</div>
+  </section>
+
+  <section id="faq">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq-item">
+      <h4>Comment fonctionne l'affichage automatique des jaquettes de mes films ?</h4>
+      <p>Une fois votre dossier de films ou de séries sélectionné (sur disque dur interne, externe ou clé USB), notre moteur d'indexation analyse le titre de chaque fichier et récupère automatiquement l'affiche officielle, le résumé en français et la liste des acteurs.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Sur quels appareils puis-je installer TvBoX-21.3 ?</h4>
+      <p>La configuration fonctionne sur les ordinateurs Windows et Linux, les boîtiers multimédias Android TV (Nvidia Shield, Xiaomi Mi Box, etc.) et les clés Amazon Fire TV Stick : toutes les plateformes qui supportent Kodi.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Comment se passe la livraison après le paiement ?</h4>
+      <p>Dès validation de votre paiement par PayPal, Square ou par virement Interac via notre email dédié, vous recevez l'adresse directe d'installation ainsi que le guide PDF étape par étape.</p>
+    </div>
+  </section>
+
+  <section id="acces-direct">
+    <h2 class="section-title">Accès Installateurs &amp; Gestionnaire de fichiers Kodi</h2>
+    <div class="source-box">
+      <span>Adresse source directe à entrer dans les paramètres du lecteur :</span>
+      <code>http://127.0.0.1:8000/depot/</code>
+    </div>
+  </section>
+
+  <footer><p>TVBox-MediaCenter est un service de configuration d'interface et d'organisation de médiathèque personnelle basé sur le logiciel libre Kodi® (XBMC Foundation).</p>
+  <p>Ce pack ne contient aucun fichier vidéo protégé. Il organise vos propres médias locaux et facilite l'accès aux flux publics mis à disposition par les diffuseurs officiels ou à vos abonnements légitimes.</p></footer>
+
+</body>
+</html>
