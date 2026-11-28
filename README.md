@@ -8,7 +8,7 @@
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Vitrine SAS DS9 (page Nocturne du 27/11, mise à jour avec les vraies infos : EZM v1.1.2, SHA-256, gratuit + dons). |
+| `index.html` | Vitrine SAS-DS9 (thème Salle Obscure, EZM v1.1.3, SHA-256, gratuit + dons). |
 | `addons.xml` + `.md5` | Flux de mise à jour Kodi (copie de `depot_kodi/`). |
 | `TvBoX-21.3-20261119.zip.sha256` | Empreinte du build complet (424 342 830 octets) — le ZIP reste en Release, trop gros pour Git. |
 | `.nojekyll` | Désactive Jekyll pour GitHub Pages. |

@@ -1,18 +1,25 @@
 # Fiche technique — faits vérifiés (27/11/2026)
 
+> Alignement du 27/11 : version de référence **1.1.3**, thème **Salle Obscure** uniquement.
+> Aucune publication sans GO final d'Alex (L6).
+
 | Objet | Valeur vérifiée | Source |
 |---|---|---|
-| Moteur | Kodi 21.3 Omega | `Ubuntu-Kodi-OS` / `Ubuntu-Amber-OS` |
-| Installateur | `script.ezm` **v1.1.2** | `~/script.ezm-1.1.2.zip` |
-| ZIP installateur | 211 080 octets | `ls -la` WSL Kodi |
-| SHA-256 installateur | `7bc867bb7fecd5591c1b378a78acc39aa48c730dcbca902181e90cbf65255f76` | `.sha256` WSL Kodi |
+| Projet / enseigne | SAS-DS9 | directive d'alignement 27/11 |
+| Moteur | Kodi 21.3 Omega | `Ubuntu-Kodi-OS` |
+| Installateur | `script.ezm` **v1.1.3** | `~/script.ezm-1.1.3.zip` |
+| ZIP installateur | 203 757 octets | `ls -la` WSL Kodi |
+| SHA-256 installateur | `0ab71fd5a34e4b29898b3c97506e6eb1bab5f4ae9fec2365faeca81690ecae56` | `.sha256` WSL Kodi |
 | Build complet | `TvBoX-21.3-20261119.zip`, 424 342 830 octets | `~/projects/kodi/` |
-| SHA-256 build | `edc74b5f…` (voir le fichier `.sha256` du dépôt) | `site-github/` |
-| Ancienne version EZM | 1.0.0 — 68/68 tests, GUI validé le 23/11 | mémoire projet |
-| Versions intermédiaires | 1.1.0 (46 359 o), 1.1.1 (210 687 o) | WSL Kodi |
+| SHA-256 build | `edc74b5f…21175` (voir le fichier `.sha256` du dépôt) | `site-github/` |
+| Thème livré | **Salle Obscure** (or `#E0A32E`), vérifié le 16/11 | `docs/LOOK-SALLE-OBSCURE.md` |
+| Version historique validée | 1.0.0 — 68/68 tests, GUI validé le 23/11 (`34d1348c…`) | mémoire projet |
+| Versions intermédiaires | 1.1.0, 1.1.1, 1.1.2 — conservées en archives, hors vitrine | `~/ARCHIVES-RESIDUS-20261127/` |
 
-## Point de vigilance avant diffusion du ZIP
+## Conformité du ZIP 1.1.3
+- 9 entrées, racine unique `script.ezm/`.
+- **Aucun `__pycache__/*.pyc`** : conforme à la règle Kodi « all source files must be included, no pre-compiled files ».
+- Vérification : `compileall` OK, 74/74 tests PASS.
 
-Le ZIP 1.1.2 contient des `__pycache__/*.pyc` précompilés (5 fichiers).
-À retirer avant toute diffusion publique : règle Kodi « all source files must be
-included, no pre-compiled files ». Voir `docs/DIFFUSION-TORRENTS-EZM.md` §2.
+## Thème abandonné
+- **Nocturne OS / Cinéma Nocturne n'est plus utilisé nulle part** (décision 27/11). Ne plus y consacrer de temps, ne plus l'afficher en vitrine.
