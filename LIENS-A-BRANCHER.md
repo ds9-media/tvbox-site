@@ -1,21 +1,21 @@
 # Liens à brancher — état au 29/11/2026
 
-## Branché (commit `71ed2ed9`)
+## Tous branchés (commit `8710c2e0`)
 | Emplacement | Valeur |
 |---|---|
 | CTA « Télécharger gratuitement » (section offre) | `https://github.com/ds9-media/tvbox-site/releases/download/MediaDS9-20261127/MediaDS9.zip` |
-| « Contact / support » | `mailto:sas-ds9@outlook.com` — **identité publique du site** (contact + PayPal) |
+| « Contact / support » | `mailto:sas-ds9@outlook.com` |
+| « Contribuer 5 $ » | `mailto:sas-ds9@outlook.com?subject=Contribution%205%20%24%20-%20SAS%20DS9` |
+| « Contribuer 9,99 $ » | `mailto:sas-ds9@outlook.com?subject=Contribution%209%2C99%20%24%20-%20SAS%20DS9` |
 
-## Encore inactifs — 2 occurrences `href="#" aria-disabled="true"`
-| Bouton | Lien attendu | État |
-|---|---|---|
-| Contribuer 5 $ | lien de don validé (PayPal / Ko-fi / Interac) | à fournir |
-| Contribuer 9,99 $ | lien de don validé | à fournir |
+Vérification : `grep -c 'href="#"'` dans `index.html` = **0** (contrôlé via l'API GitHub).
 
-Vérification après branchement : `grep -c 'href="#"'` dans `index.html` doit retourner **0**.
+## Responsabilité Alex — banque
+- `sas-ds9@outlook.com` = **identité publique du site** : contact, virements Interac, envoi d'EZM. Donnée publique, pas un secret.
+- Compte bancaire canadien actif + **auto-dépôt Interac** configuré avec cette adresse : à faire par Alex. Tant que ce n'est pas en place, les boutons ouvrent bien l'email mais aucun paiement ne peut être reçu.
+- EQ Bank (R4) et la correction des comptes PayPal/Square (R1–R2) restent à traiter par Alex.
 
 ## Règles
-- Email public du site : `sas-ds9@outlook.com` (contact, paiements, envoi EZM). Donnée publique, pas un secret.
-- Le Google Apps Script (`licence.py`, `licence_url`) tourne sous le **compte Google** `osvirgil370@gmail.com` — adresse distincte, technique.
+- L'Apps Script Google (`licence.py`, `licence_url`) tourne sous le compte technique `osvirgil370@gmail.com` — adresse distincte de l'email public.
 - Aucun secret (jeton, clé API, identifiant de connexion) dans ce fichier ni dans la page (L7).
-- Chaque lien de paiement = publication irréversible → accord explicite d'Alex (L6).
+- Le branchement des liens a été fait sur instruction explicite d'Alex (L6 levé le 29/11).
