@@ -1,7 +1,7 @@
 # SAS DS9 — site de visibilité (préparation locale)
 
 > Statut au 27/11/2026 : **préparation uniquement. Rien n’est publié.**
-> Décision Alex du 27/11 : basculer le dépôt existant `osvirgil370-cell/tvbox-site`
+> Décision Alex du 27/11 : basculer le dépôt existant `ds9-media/tvbox-site`
 > de **privé** vers **public** (les autres options écartées pour l’instant).
 
 ## Contenu du dépôt
@@ -32,7 +32,7 @@ restent désactivés (`href="#"`) tant que les liens ne sont pas fournis.
 ## Bascule à faire (accord Alex du 27/11 — confirmation finale requise avant exécution, L6)
 
 1. ~~Reconnecter l’extension Chrome~~ : fait le 27/11 (navigateur connecté).
-2. Ouvrir `https://github.com/osvirgil370-cell/tvbox-site`.
+2. Ouvrir `https://github.com/ds9-media/tvbox-site`.
 3. Settings → General → **Change repository visibility** → **Public**.
 4. Fait le 27/11 : 4 fichiers poussés (`index.html`, `README.md`, `LIENS-A-BRANCHER.md`, `FICHE-TECHNIQUE.md`).
 5. Settings → Pages → Source = `main` / `/ (root)` → attendre la publication.
