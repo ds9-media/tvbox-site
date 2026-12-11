@@ -1,25 +1,34 @@
-# SAS DS9 — site de visibilité (préparation locale)
+# SAS DS9 — site public MediaDS9 + EZM Express
 
-> Statut au 27/11/2026 : **préparation uniquement. Rien n’est publié.**
-> Décision Alex du 27/11 : basculer le dépôt existant `ds9-media/tvbox-site`
-> de **privé** vers **public** (les autres options écartées pour l’instant).
+> **Publié le 10/12/2026** (validation Alex) : <https://ds9-media.github.io/tvbox-site/>
+> GitHub Pages : source `main` / (root), HTTPS forcé, statut vérifié `built` (HTTP 200).
+> Historique de préparation (27/11) conservé plus bas à titre de trace.
 
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Vitrine SAS-DS9 (thème Salle Obscure, EZM v1.1.3, SHA-256, gratuit + dons). |
+| `index.html` | **Vitrine v18 publiée** : MediaDS9 gratuit + EZM Express 9,99 $ CAD (Paypal), menu Amber en français, aucun contenu fourni. |
+| `images/og-image.jpg` | Image de partage social 1200×630 (Open Graph/Twitter), recadrée depuis `ds9-splash.jpg`. |
 | `addons.xml` + `.md5` | Flux de mise à jour Kodi (copie de `depot_kodi/`). |
 | `TvBoX-21.3-20261119.zip.sha256` | Empreinte du build complet (424 342 830 octets) — le ZIP reste en Release, trop gros pour Git. |
 | `.nojekyll` | Désactive Jekyll pour GitHub Pages. |
 | `LIENS-A-BRANCHER.md` | Les 3 liens à fournir avant publication. |
 | `FICHE-TECHNIQUE.md` | Faits vérifiés (versions, tailles, empreintes). |
 
-## Modèle affiché
+## Modèle affiché (v18, publié le 10/12/2026)
+
+- **MediaDS9** : build gratuit, téléchargeable en Release, à installer soi-même.
+- **EZM Express** : installateur commercial **9,99 $ CAD, paiement unique, sans abonnement**
+  (lien de paiement PayPal sur la page). Kodi 21.3 requis (gratuit, tiers).
+- **Dons facultatifs** (5 $ / 15 $ CAD) : aucune contrepartie, le build reste complet.
+- **Aucun contenu vidéo fourni** : la bibliothèque de l'utilisateur reste chez lui;
+  Kodi et le skin Amber sont des tiers non affiliés (disclaimer sur la page).
+
+## Ancien modèle (27/11, remplacé par la v18)
 
 **Gratuit + contributions volontaires** (décision Alex du 27/11). Aucun abonnement,
-aucune publicité, aucun blocage des bibliothèques personnelles. Les boutons de don
-restent désactivés (`href="#"`) tant que les liens ne sont pas fournis.
+aucune publicité, aucun blocage des bibliothèques personnelles.
 
 ## État réel vérifié le 27/11
 
