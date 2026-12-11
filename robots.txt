@@ -1,0 +1,6 @@
+# SAS DS9 — MediaDS9 + EZM Express (site public d'une page)
+# Tout est indexable, y compris par les robots IA qui citent les sources.
+User-agent: *
+Allow: /
+
+Sitemap: https://ds9-media.github.io/tvbox-site/sitemap.xml
