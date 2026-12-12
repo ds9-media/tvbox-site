@@ -464,6 +464,18 @@ details.screens-toggle summary {
   display: block;
 }
 
+.buy-link {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.buy-link:hover {
+  color: var(--gold-hi);
+}
+
 /* Footer */
 footer {
   border-top: 1px solid var(--border);
