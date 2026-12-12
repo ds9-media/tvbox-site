@@ -1,0 +1,2 @@
+1.0.0
+- Spike initial : prouver l'installation et la mise à jour automatique via repository.ds9.

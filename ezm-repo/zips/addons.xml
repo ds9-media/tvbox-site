@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+<addon id="repository.ds9" name="SAS DS9 Repository" version="1.0.0" provider-name="SAS DS9">
+    <requires>
+        <import addon="xbmc.addon" version="17.0.0"/>
+    </requires>
+    <extension point="xbmc.addon.repository" name="SAS DS9 Repository">
+        <dir minversion="21.0.0">
+            <info compressed="false">https://raw.githubusercontent.com/ds9-media/tvbox-site/main/ezm-repo/zips/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/ds9-media/tvbox-site/main/ezm-repo/zips/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/ds9-media/tvbox-site/main/ezm-repo/zips/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>SAS DS9 Repository</summary>
+        <description>Versions officielles d'EZM-Express par SAS DS9. Mises à jour automatiques via Kodi.</description>
+        <disclaimer>Service d'installation seulement. Aucun contenu n'est fourni.</disclaimer>
+        <platform>all</platform>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
+<addon id="script.ds9spike" name="DS9 Spike (test repo)" version="1.0.0" provider-name="SAS DS9">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.gui" version="5.0.0"/>
+    </requires>
+    <extension point="xbmc.python.script">
+        <library path="default.py"/>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary>DS9 Spike — test du repo</summary>
+        <description>Add-on jetable servant à prouver les mises à jour automatiques du dépôt SAS DS9. Ne pas distribuer aux clients.</description>
+        <disclaimer>Add-on de test jetable. Aucun contenu fourni.</disclaimer>
+        <platform>all</platform>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
+</addons>
