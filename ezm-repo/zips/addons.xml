@@ -22,23 +22,26 @@
         </assets>
     </extension>
 </addon>
-<addon id="script.ds9spike" name="DS9 Spike (test repo)" version="1.0.0" provider-name="SAS DS9">
-    <requires>
-        <import addon="xbmc.python" version="3.0.0"/>
-        <import addon="xbmc.gui" version="5.0.0"/>
-    </requires>
-    <extension point="xbmc.python.script">
-        <library path="default.py"/>
-    </extension>
-    <extension point="xbmc.addon.metadata">
-        <summary>DS9 Spike — test du repo</summary>
-        <description>Add-on jetable servant à prouver les mises à jour automatiques du dépôt SAS DS9. Ne pas distribuer aux clients.</description>
-        <disclaimer>Add-on de test jetable. Aucun contenu fourni.</disclaimer>
-        <platform>all</platform>
-        <assets>
-            <icon>icon.png</icon>
-            <fanart>fanart.jpg</fanart>
-        </assets>
-    </extension>
+<addon id="script.ezm" name="EZM 2.0 Express" version="2.0.0" provider-name="Virgil-Os-Kodi">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="startup"/>
+  <extension point="xbmc.addon.metadata">
+    <summary>Ton cinéma privé, installé pour toi en un clic.</summary>
+    <description>Bienvenue dans EZM ! On installe et on configure ton cinéma privé pour toi, en quelques étapes toutes simples : ton code d'activation, le téléchargement, l'installation, un petit redémarrage, puis la configuration automatique — en français, avec une interface prête à l'emploi et tes extensions. C'est gratuit, sans abonnement et sans publicité. Rassure-toi : aucune sauvegarde n'est créée, et tes fichiers personnels ne sont pas touchés.</description>
+    <language>fr</language>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+    <source></source>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <news>2.0.0 — Bonne nouvelle : le dépôt SAS DS9 est maintenant intégré. EZM l'installe tout seul, et tes prochaines versions arriveront automatiquement via Kodi, sans que tu aies à y penser. 1.4.3 — Activation toute simple avec le code reçu par courriel après l'achat (un code par appareil). Et si tu n'as pas encore ton code, pas de stress : le mode essai ne bloque rien, l'installation continue toujours, avec un petit rappel à l'ouverture de Kodi et un code QR à scanner si tu veux acheter. EZM se paie une seule fois, sans abonnement. 1.3.2 — Images de démarrage améliorées. 1.2.6 — On a retiré le message de don après la configuration, pour te laisser profiter de ton écran en paix. 1.2.5 — Au retour de Kodi, la configuration te montre maintenant chaque étape, au lieu de te laisser attendre en silence. 1.2.4 — Des textes plus simples et plus concrets, sans jargon. 1.2.3 — Fiche Informations simplifiée, étapes clarifiées, petites coquilles corrigées. 1.2.1 — Après l'installation, toutes tes extensions sont restaurées, y compris les dépôts et les services. 1.2.0 — Installation Express : tout est téléchargé et vérifié automatiquement, et le français est appliqué pour toi.</news>
+  </extension>
 </addon>
 </addons>
