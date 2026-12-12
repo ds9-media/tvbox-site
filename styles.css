@@ -496,6 +496,21 @@ footer {
   color: var(--cyan);
 }
 
+.donate-block {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.donate-block a {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 @media (max-width: 860px) {
   .hero-grid,
   .hub-grid,
