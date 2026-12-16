@@ -182,6 +182,18 @@
         dlFeedback.classList.add("show");
       });
     }
+
+    document.querySelectorAll('a[href*=".zip"]').forEach((a) => {
+      a.addEventListener("click", () => {
+        gtag("event", "download_click", { event_label: "EZM-Express", transport_type: "beacon" });
+      });
+    });
+    const buyLink = document.querySelector(".buy-link");
+    if (buyLink) {
+      buyLink.addEventListener("click", () => {
+        gtag("event", "buy_click", { event_label: "PayPal EZM", transport_type: "beacon" });
+      });
+    }
   </script>
 </body>
 </html>
