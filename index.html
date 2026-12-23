@@ -1,199 +1,142 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr-CA">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="hU90I4RH7lWa074Q7vw4Xmsaqu-_7-v4vqeXWkyn03g" />
-  <meta name="google-site-verification" content="9e5Lwh93FFSJ4Z4fh3i6_HFp_eUFUkT8uXkJCAUWyEU" />
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QPLGJ1712S"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-QPLGJ1712S');
-  </script>
-  <meta name="description" content="SAS DS9 — Service d'installation EZM-Express pour Kodi 21.3. Téléchargez EZM-Express pour commencer en mode essai ou activer l'installation complète (9,99 $ CAD, paiement unique). Aucun contenu fourni.">
-  <title>SAS DS9 — EZM-Express</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="hU90I4RH7lWa074Q7vw4Xmsaqu-_7-v4vqeXWkyn03g">
+<meta name="google-site-verification" content="9e5Lwh93FFSJ4Z4fh3i6_HFp_eUFUkT8uXkJCAUWyEU">
+<title>SAS DS9 — Kodi devient ton cinéma maison</title>
+<meta name="description" content="MediaDS9 transforme Kodi en cinéma maison : une interface claire, en français, Films, Séries, Favoris et Direct. Téléchargement gratuit.">
+<meta property="og:title" content="SAS DS9 — Kodi devient ton cinéma maison">
+<meta property="og:description" content="Une interface claire, en français, sans réglage à faire. Bienvenue chez toi !">
+<meta property="og:image" content="images/og-image.jpg">
+<link rel="icon" href="images/ezm-logo.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QPLGJ1712S"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-QPLGJ1712S');
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a');if(!a||!a.href)return;
+  if(a.href.indexOf('EZM-Express.zip')!==-1){gtag('event','download_click',{event_category:'telechargement',event_label:'SAS DS9 gratuit',transport_type:'beacon'});}
+  if(a.href.indexOf('ezm-express.pages.dev')!==-1){gtag('event','click_ezm_express',{event_category:'navigation',event_label:'Facon facile EZM-Express',transport_type:'beacon'});}
+});
+</script>
+<style>
+:root{--bg:#060a14;--panel:#0d1424;--panel2:#111a2d;--line:#2a3650;--yellow:#ffb400;--white:#f5f7fa;--grey:#b2bccd;--muted:#8c98ac;--dark:#201604}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+a{color:#6eb4ff}.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-size:1.45rem;font-weight:800}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.brand b{color:var(--yellow)}
+nav{display:flex;gap:34px}nav a{color:var(--grey);text-decoration:none;font-size:1.05rem}nav a:hover{color:var(--yellow)}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding:64px 0 56px}
+.eyebrow{color:var(--yellow);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem;margin:0 0 18px}
+h1{font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.08;margin:0 0 26px;letter-spacing:-.02em}
+h1 .y{color:var(--yellow)}
+.lead{font-size:1.35rem;font-weight:750;margin:0 0 14px}
+.sub{color:var(--grey);font-size:1.16rem;margin:0 0 30px;max-width:34em}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:850;border-radius:14px;padding:18px 28px;font-size:1.15rem;background:var(--yellow);color:var(--dark)}
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+.frame img{width:100%;display:block;border-radius:14px;aspect-ratio:1200/547;object-fit:cover}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.tabs button{appearance:none;border:2px solid var(--line);background:var(--panel2);color:var(--grey);border-radius:10px;padding:13px;font:inherit;font-weight:750;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#3a2a08;border-color:var(--yellow);color:var(--yellow)}
+h2{font-size:2.2rem;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-bottom:56px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card img{width:100%;display:block;border-radius:14px;aspect-ratio:1200/547;object-fit:cover}
+.card h3{color:var(--yellow);font-size:1.5rem;margin:22px 10px 8px}
+.card p{color:var(--grey);margin:0 10px 14px;font-size:1.08rem}
+.easy{background:linear-gradient(160deg,#1d1a12,#12100b);border:2px solid #966e1e;border-radius:20px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;margin-bottom:56px}
+.easy h2{font-size:2rem;margin:0 0 14px}
+.easy p{color:var(--grey);font-size:1.15rem;margin:0;max-width:42em}
+.slogan{text-align:center;color:var(--yellow);font-size:1.6rem;font-weight:850;padding-bottom:56px}
+footer{border-top:1px solid var(--line);color:var(--grey)}
+footer .wrap{padding-top:28px;padding-bottom:36px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+footer a{color:var(--grey)}footer a:hover{color:var(--yellow)}
+footer .legal{font-size:.92rem;color:var(--muted);margin:0}
+@media(max-width:900px){
+ .hero,.cards,.easy{grid-template-columns:1fr}.hero{padding-top:42px;gap:36px}
+ nav{gap:18px}nav a{font-size:.95rem}.brand{font-size:1.15rem}
+}
+@media(max-width:560px){.wrap{padding:0 18px}nav a:nth-child(n+4){display:none}.btn{display:block}}
+</style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="images/ezm-logo.png" alt="Logo SAS DS9"><span>SAS <b>DS9</b></span></a>
+  <nav><a href="#decouvrir">Découvrir</a><a href="#films">Films</a><a href="#series">Séries</a><a href="#favoris">Favoris</a><a href="#facile">Direct</a></nav>
+</div></header>
 
-  <header>
-    <div class="container nav">
-      <a href="#top" class="brand">
-        <img src="images/ezm-logo.png" alt="Logo EZM-Express">
-        <div>SAS <span>DS9</span></div>
-      </a>
-      <nav class="nav-right" aria-label="Navigation">
-        <a href="#obtenir" class="link">Installation express</a>
-        <a href="https://github.com/ds9-media/tvbox-site/releases/download/EZM-2.0.1/script.ezm-2.0.1.zip" class="btn btn-gold btn-sm">Télécharger EZM-Express</a>
-      </nav>
+<main class="wrap">
+  <section class="hero" id="decouvrir">
+    <div>
+      <p class="eyebrow">MediaDS9 • Ton cinéma maison dans Kodi</p>
+      <h1>Kodi devient ton <span class="y">cinéma maison.</span></h1>
+      <p class="lead">Une interface claire, en français, sans réglage à faire.</p>
+      <p class="sub">Des affiches plein l’écran, tes films et tes séries présentés comme au cinéma, tes favoris toujours à portée de main. Tu ouvres, tu choisis, tu regardes.</p>
+      <a class="btn" href="EZM-Express.zip">Télécharger SAS DS9 gratuitement</a>
     </div>
-  </header>
-
-  <main id="top">
-    <!-- 1. APERÇU DIRECT -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="tag">SAS DS9 • Service d'installation Kodi 21.3</span>
-          <h1>Votre cinéma maison, <span>prêt en un clic.</span></h1>
-          <p class="lead">
-            <strong>EZM-Express</strong> installe automatiquement une interface francophone complète
-            (Cinéma, Séries, Direct) prête dès l'allumage sur votre téléviseur.
-            Essai intégré ou installation complète par code.
-          </p>
-          <div class="specs-inline">
-            <span>Windows, Android TV, Fire TV, Shield</span>
-            <span>Paiement unique 9,99 $ CAD (sans abonnement)</span>
-            <span>Aucun contenu fourni</span>
-          </div>
-        </div>
-
-        <div class="preview-box" aria-label="Aperçu de l'interface MediaDS9">
-          <div class="preview-frame">
-            <img src="images/ds9-splash.jpg" alt="Accueil DS9 MediaCenter" class="active">
-            <img src="images/film-amber.jpg" alt="Vue Cinéma MediaDS9">
-            <img src="images/series-amber.jpg" alt="Vue Séries MediaDS9">
-            <img src="images/direct-amber.jpg" alt="Vue Direct et affiches MediaDS9">
-          </div>
-          <div class="preview-tabs" role="tablist">
-            <button type="button" class="preview-tab active" data-slide="0">Accueil</button>
-            <button type="button" class="preview-tab" data-slide="1">Cinéma</button>
-            <button type="button" class="preview-tab" data-slide="2">Séries</button>
-            <button type="button" class="preview-tab" data-slide="3">Direct</button>
-          </div>
-        </div>
+    <div class="frame">
+      <img id="menu-img" src="images/menu-films.jpg" alt="Le vrai menu MediaDS9, section Films">
+      <div class="tabs" role="tablist" aria-label="Le menu MediaDS9">
+        <button role="tab" aria-selected="true" data-img="images/menu-films.jpg" data-alt="Le vrai menu MediaDS9, section Films">Films</button>
+        <button role="tab" aria-selected="false" data-img="images/menu-series.jpg" data-alt="Le vrai menu MediaDS9, section Séries">Séries</button>
+        <button role="tab" aria-selected="false" data-img="images/menu-favoris.jpg" data-alt="Le vrai menu MediaDS9, section Favoris">Favoris</button>
       </div>
-    </section>
-
-    <!-- 2. INSTALLATION EXPRESS + CARTE EZM-EXPRESS -->
-    <section class="hub-section" id="obtenir">
-      <span id="offre"></span>
-      <div class="container">
-        <div class="hub-grid">
-          <!-- GAUCHE : INSTALLATION EXPRESS COMPACTE -->
-          <div class="install-card">
-            <div class="install-head">
-              <h2 class="section-title">Installation express</h2>
-              <span class="install-sub">4 gestes dans Kodi 21.3</span>
-            </div>
-
-            <div class="steps-compact">
-              <div class="step">
-                <b>1.</b><h3>Kodi 21.3</h3>
-                <p>Gratuit sur <a href="https://kodi.tv/download" target="_blank" rel="noopener noreferrer">kodi.tv/download</a>.</p>
-              </div>
-              <div class="step">
-                <b>2.</b><h3>Ajouter EZM-Express</h3>
-                <p><em>Add-ons → Install from zip file</em> (<code>script.ezm-2.0.1.zip</code>).</p>
-              </div>
-              <div class="step">
-                <b>3.</b><h3>Essai ou Code</h3>
-                <p>Testez l'essai intégré ou entrez votre code d'activation.</p>
-              </div>
-              <div class="step">
-                <b>4.</b><h3>Regardez</h3>
-                <p>EZM-Express installe et ouvre votre interface en français.</p>
-              </div>
-            </div>
-
-            <details class="screens-toggle">
-              <summary>Voir les captures Kodi (Install from zip file)</summary>
-              <div class="screens-grid">
-                <figure>
-                  <img src="images/estuary-browser.png" alt="Menu Add-on browser dans Kodi" loading="lazy">
-                  <figcaption>1. Add-ons → Add-on browser</figcaption>
-                </figure>
-                <figure>
-                  <img src="images/estuary-zip.png" alt="Install from zip file dans Kodi" loading="lazy">
-                  <figcaption>2. « Install from zip file »</figcaption>
-                </figure>
-              </div>
-            </details>
-          </div>
-
-          <!-- DROITE : SERVICE D'INSTALLATION EZM-EXPRESS -->
-          <article class="action-card">
-            <div>
-              <span class="panel-badge">Service d'installation • Essai inclus</span>
-              <div class="panel-head">
-                <h2>EZM-Express</h2>
-                <span class="panel-price">9,99 $ CAD</span>
-              </div>
-              <ul class="panel-list">
-                <li>Essai intégré dans l'installateur + déblocage complet par code</li>
-                <li>Installation automatisée de l'interface MediaDS9 en français</li>
-                <li>Mises à jour automatiques via Kodi — rien à réinstaller</li>
-                <li>Paiement unique sécurisé via PayPal — aucun abonnement</li>
-              </ul>
-            </div>
-
-            <div class="panel-actions">
-              <a href="https://github.com/ds9-media/tvbox-site/releases/download/EZM-2.0.1/script.ezm-2.0.1.zip" class="btn btn-gold" id="btn-download-ezm">
-                Télécharger EZM-Express
-              </a>
-              <div class="dl-feedback" id="dl-feedback">
-                Téléchargé — lancez l'essai dans Kodi. Votre code complet s'entre au même endroit, sans réinstaller : tout se fait dans la même opération.
-              </div>
-              <a href="https://paypal.com/ncp/payment/UT75UYV4KAZQS" target="_blank" rel="noopener noreferrer" class="buy-link">
-                Commander le code complet — 9,99 $ CAD une fois, sans abonnement (PayPal)
-              </a>
-              <a href="https://www.paypal.com/ncp/payment/S7XW2W3LBXHY6" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm donate-btn">Soutenez-nous</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-row">
-        <span><strong>SAS DS9</strong> — Contact : <a href="mailto:sas-ds9@outlook.com">sas-ds9@outlook.com</a></span>
-        <span>Kodi 21.3 et connexion Internet requis • Appareils compatibles Kodi 21.3</span>
-      </div>
-      <p>
-        SAS DS9 ne fournit, n'héberge et ne vend aucun film, aucune série, aucune chaîne et aucun flux vidéo. Vous utilisez vos propres médias et, si vous le choisissez, des extensions tierces externes, sous votre responsabilité. Kodi® est un projet de la XBMC Foundation et le skin Amber est un projet indépendant : ni l'un ni l'autre n'est affilié à SAS DS9, et SAS DS9 n'est pas affilié à eux.
-        Confidentialité : votre adresse courriel et votre code d'activation sont utilisés uniquement pour livrer votre achat et vous aider en cas de besoin. Ils ne sont ni vendus ni partagés à des fins publicitaires. Vous pouvez demander leur suppression en tout temps en écrivant à sas-ds9@outlook.com. Le paiement est traité par PayPal; SAS DS9 ne reçoit ni ne conserve vos informations de carte.
-      </p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    const imgs = document.querySelectorAll(".preview-frame img");
-    const tabs = document.querySelectorAll(".preview-tab");
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.slide);
-        imgs.forEach((img, idx) => img.classList.toggle("active", idx === i));
-        tabs.forEach((t, idx) => t.classList.toggle("active", idx === i));
-      });
-    });
+  <h2>Tout est à sa place.</h2>
+  <section class="cards">
+    <article class="card" id="films">
+      <img src="images/menu-films.jpg" alt="MediaDS9, section Films">
+      <h3>Films</h3>
+      <p>Tes affiches, bien en vue, prêtes pour ce soir.</p>
+    </article>
+    <article class="card" id="series">
+      <img src="images/menu-series.jpg" alt="MediaDS9, section Séries">
+      <h3>Séries</h3>
+      <p>Tes séries, saison après saison, simplement.</p>
+    </article>
+    <article class="card" id="favoris">
+      <img src="images/menu-favoris.jpg" alt="MediaDS9, section Favoris">
+      <h3>Favoris</h3>
+      <p>Ce que tu aimes, toujours à portée de main.</p>
+    </article>
+  </section>
 
-    const dlBtn = document.getElementById("btn-download-ezm");
-    const dlFeedback = document.getElementById("dl-feedback");
-    if (dlBtn && dlFeedback) {
-      dlBtn.addEventListener("click", () => {
-        dlFeedback.classList.add("show");
-      });
-    }
+  <section class="easy" id="facile">
+    <div>
+      <h2>Tu veux la façon facile ?</h2>
+      <p>Tu peux facilement automatiser l’installation avec EZM-Express : il installe MediaDS9 pour toi, simplement, en français.</p>
+    </div>
+    <a class="btn" href="https://ezm-express.pages.dev/">Découvrir EZM-Express</a>
+  </section>
 
-    document.querySelectorAll('a[href*=".zip"]').forEach((a) => {
-      a.addEventListener("click", () => {
-        gtag("event", "download_click", { event_label: "EZM-Express", transport_type: "beacon" });
-      });
-    });
-    const buyLink = document.querySelector(".buy-link");
-    if (buyLink) {
-      buyLink.addEventListener("click", () => {
-        gtag("event", "buy_click", { event_label: "PayPal EZM", transport_type: "beacon" });
-      });
-    }
-  </script>
+  <p class="slogan">Conçu pour durer. Pensé pour profiter. • Bienvenue chez toi !</p>
+</main>
+
+<footer><div class="wrap">
+  <div class="row">
+    <span><strong>SAS DS9</strong> — Ton cinéma maison, en français.</span>
+    <span>Soutien : <a href="mailto:sas-ds9@outlook.com">sas-ds9@outlook.com</a></span>
+  </div>
+  <p class="legal">SAS DS9 ne fournit, n’héberge et ne vend aucun film, aucune série, aucune chaîne et aucun flux vidéo. Vous utilisez vos propres médias et, si vous le choisissez, des extensions tierces externes, sous votre responsabilité. Kodi® est un projet de la XBMC Foundation et le skin Amber est un projet indépendant : ni l’un ni l’autre n’est affilié à SAS DS9, et SAS DS9 n’est pas affilié à eux. Confidentialité : votre adresse courriel et votre code d’activation sont utilisés uniquement pour livrer votre achat et vous aider en cas de besoin. Ils ne sont ni vendus ni partagés à des fins publicitaires. Vous pouvez demander leur suppression en tout temps en écrivant à sas-ds9@outlook.com. Le paiement est traité par PayPal; SAS DS9 ne reçoit ni ne conserve vos informations de carte.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected','false');});
+    b.setAttribute('aria-selected','true');
+    var img=document.getElementById('menu-img');img.src=b.dataset.img;img.alt=b.dataset.alt;
+  });
+});
+</script>
 </body>
 </html>
